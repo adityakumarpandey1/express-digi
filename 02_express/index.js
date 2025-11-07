@@ -1,6 +1,7 @@
+import 'dotenv/config'
 import express from 'express'
 const app=express()
-const port = 3000
+const port = process.env.PORT||4000
 // app.get('/', (req, res) => {
 //   res.send('Hello World!')
 // })
@@ -40,7 +41,7 @@ app.get('/teas', (req, res) => {
 
  //update tea
 
- app.put('/teas/id',(req,res)=>{
+ app.put('/teas/:id',(req,res)=>{
   const tea=teaData.find(t=>t.id===parseInt(req.params.id))
   if(!tea){
     return res.status(404).send('Tea not found')
